@@ -129,5 +129,14 @@ export function useBoard() {
 
   useWebSocket(handleEvent);
 
-  return { board, error, setError };
+  function optimisticallyMoveCard(
+    cardId: string,
+    fromColumn: string,
+    toColumn: string,
+    position: number,
+  ) {
+    setBoard((prev) => applyCardMoved(prev, cardId, fromColumn, toColumn, position));
+  }
+
+  return { board, setBoard, error, setError, optimisticallyMoveCard };
 }

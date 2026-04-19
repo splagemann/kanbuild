@@ -5,7 +5,7 @@ import { Column } from './Column';
 import { api } from '../services/api';
 
 export function Board() {
-  const { board, setError } = useBoard();
+  const { board, setBoard, setError, optimisticallyMoveCard } = useBoard();
   const [notification, setNotification] = useState<string | null>(null);
 
   function showNotification(message: string) {
@@ -44,9 +44,15 @@ export function Board() {
       return;
     }
 
+    // Apply optimistic update immediately so the card stays in its new position
+    const previousBoard = board;
+    optimisticallyMoveCard(draggableId, source.droppableId, destination.droppableId, destination.index);
+
     try {
       await api.moveCard(draggableId, destination.droppableId, destination.index);
     } catch (err: unknown) {
+      // Revert to previous state on failure
+      setBoard(previousBoard);
       const apiErr = err as Error & { body?: { message?: string; error?: string } };
       const msg =
         apiErr.body?.message ??

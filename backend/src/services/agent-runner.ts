@@ -33,7 +33,7 @@ export async function runAgent(
     const outputChunks: string[] = [];
     const errorChunks: string[] = [];
 
-    const proc = spawn(CLAUDE_BIN, ['--print', job.prompt], {
+    const proc = spawn(CLAUDE_BIN, ['--dangerously-skip-permissions', '--print', job.prompt], {
       cwd: AGENT_WORKING_DIR,
       env: { ...process.env },
       stdio: ['ignore', 'pipe', 'pipe'],
