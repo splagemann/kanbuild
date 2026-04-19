@@ -1,0 +1,486 @@
+/* ============================================================
+   Kanbuild — minimal, readable styles
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+/* ── App shell ── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app__header {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 16px 24px;
+}
+
+.app__header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.app__subtitle {
+  font-size: 0.875rem;
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+.app__main {
+  flex: 1;
+  padding: 24px;
+  overflow-x: auto;
+}
+
+/* ── Board ── */
+.board {
+  position: relative;
+}
+
+.board__notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: #e74c3c;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.board__notification button {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+  line-height: 1;
+}
+
+.board__columns {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  min-width: max-content;
+}
+
+/* ── Column ── */
+.column {
+  background: #e9ecf0;
+  border-radius: 12px;
+  width: 280px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 8px;
+}
+
+.column--at-limit {
+  border: 2px solid #f39c12;
+}
+
+.column__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 8px;
+}
+
+.column__name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.column__wip-badge {
+  font-size: 0.75rem;
+  background: #bdc3c7;
+  color: #555;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.column__wip-badge--full {
+  background: #f39c12;
+  color: #fff;
+}
+
+.column__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 40px;
+  border-radius: 8px;
+  padding: 4px;
+  transition: background 0.15s;
+}
+
+.column__cards--drag-over {
+  background: rgba(52, 152, 219, 0.1);
+}
+
+.column__footer {
+  margin-top: 4px;
+}
+
+/* ── Card ── */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.15s, transform 0.1s;
+  cursor: grab;
+  user-select: none;
+}
+
+.card:hover {
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.card--dragging {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transform: rotate(2deg);
+  cursor: grabbing;
+}
+
+.card--active {
+  border-left: 3px solid #3498db;
+}
+
+.card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.card__title {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.card__title-input {
+  flex: 1;
+  font-size: 0.9rem;
+  border: 1px solid #3498db;
+  border-radius: 4px;
+  padding: 2px 6px;
+  outline: none;
+}
+
+.card__actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.card:hover .card__actions {
+  opacity: 1;
+}
+
+.card__action {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: #999;
+  padding: 2px 4px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: color 0.1s, background 0.1s;
+}
+
+.card__action:hover {
+  color: #333;
+  background: #f0f0f0;
+}
+
+.card__action--delete:hover {
+  color: #e74c3c;
+}
+
+.card__status {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.card__status--running {
+  background: #ebf5fb;
+  color: #2980b9;
+}
+
+.card__status--done {
+  background: #eafaf1;
+  color: #27ae60;
+}
+
+.card__status--failed {
+  background: #fdedec;
+  color: #c0392b;
+}
+
+.card__status--rate-limited {
+  background: #fef9e7;
+  color: #d68910;
+}
+
+.card__error {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #c0392b;
+  background: #fdedec;
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+
+/* ── Add Card Form ── */
+.add-card-trigger {
+  width: 100%;
+  background: none;
+  border: 2px dashed #bdc3c7;
+  border-radius: 8px;
+  padding: 10px;
+  color: #888;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.add-card-trigger:hover {
+  border-color: #3498db;
+  color: #3498db;
+  background: rgba(52, 152, 219, 0.05);
+}
+
+.add-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-card-title {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.add-card-title:focus {
+  border-color: #3498db;
+}
+
+.add-card-description {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  resize: vertical;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+
+.add-card-description:focus {
+  border-color: #3498db;
+}
+
+.add-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.add-card-actions button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s;
+}
+
+.add-card-actions button[type='submit'] {
+  background: #3498db;
+  color: #fff;
+  font-weight: 600;
+}
+
+.add-card-actions button[type='submit']:hover:not(:disabled) {
+  background: #2980b9;
+}
+
+.add-card-actions button[type='submit']:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.add-card-actions button[type='button'] {
+  background: #ecf0f1;
+  color: #555;
+}
+
+.add-card-actions button[type='button']:hover {
+  background: #dde1e4;
+}
+
+/* ── Card Detail Modal ── */
+.card-detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.card-detail {
+  background: #fff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 640px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.card-detail__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.card-detail__header h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.card-detail__close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #999;
+  padding: 4px;
+  margin-left: 12px;
+}
+
+.card-detail__description {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.card-detail__loading {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.card-detail__stages {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-detail__stage h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.card-detail__output {
+  margin-top: 10px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 300px;
+  overflow-y: auto;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.card-detail__error {
+  margin-top: 8px;
+  background: #fdedec;
+  color: #c0392b;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.card-detail__retry {
+  margin-top: 8px;
+  background: #fef9e7;
+  color: #d68910;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+/* ── Status badges ── */
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.badge--running { background: #ebf5fb; color: #2980b9; }
+.badge--pending { background: #eaf0f7; color: #5d6d7e; }
+.badge--done    { background: #eafaf1; color: #27ae60; }
+.badge--failed  { background: #fdedec; color: #c0392b; }
+.badge--rate-limited { background: #fef9e7; color: #d68910; }
